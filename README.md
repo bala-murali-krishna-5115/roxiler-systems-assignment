@@ -88,4 +88,4 @@ npm run dev
 - Update Password: Secure password update modal.
 
 ### Dear Roxiler Systems
-- Why did you gave less time to submit this assignment? Only 2 days of time. 
+- Why did you gave less time to submit this assignment? Only 2 days of time.
