@@ -1,5 +1,7 @@
 # Store Rating Web Application
 
+🚀 **Live Demo URL:** [https://bala-murali-krishna-5115.github.io/roxiler-systems-assignment/](https://bala-murali-krishna-5115.github.io/roxiler-systems-assignment/)
+
 A full-stack web application that enables users to view registered stores and submit 1 to 5 star ratings. Features a **Single Authentication System with Role-Based Access Control (RBAC)** supporting **System Administrator**, **Normal User**, and **Store Owner** roles.
 
 ---
