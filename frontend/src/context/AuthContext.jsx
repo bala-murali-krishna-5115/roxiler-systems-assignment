@@ -16,8 +16,9 @@ export const AuthProvider = ({ children }) => {
       if (token) {
         try {
           const res = await axiosInstance.get('/auth/me');
-          setUser(res.data);
-          localStorage.setItem('user', JSON.stringify(res.data));
+          const currentUser = res.data.user || res.data;
+          setUser(currentUser);
+          localStorage.setItem('user', JSON.stringify(currentUser));
         } catch (err) {
           console.error('Failed to verify session token:', err);
           logout();

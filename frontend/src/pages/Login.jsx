@@ -13,14 +13,14 @@ export const Login = () => {
   const { login } = useAuth();
   const navigate = useNavigate();
 
-  const handleLoginSubmit = async (e) => {
-    e?.preventDefault();
+  const executeLogin = async (loginEmail, loginPassword) => {
     setError('');
     setSubmitting(true);
 
     try {
-      const res = await axiosInstance.post('/auth/login', { email, password });
-      const { user, token } = res.data;
+      const res = await axiosInstance.post('/auth/login', { email: loginEmail, password: loginPassword });
+      const user = res.data.user || res.data;
+      const token = res.data.token || user.id;
       login(user, token);
 
       if (user.role === 'ADMIN') {
@@ -38,9 +38,15 @@ export const Login = () => {
     }
   };
 
-  const handleQuickLogin = (demoEmail, demoPassword) => {
+  const handleLoginSubmit = async (e) => {
+    e?.preventDefault();
+    await executeLogin(email, password);
+  };
+
+  const handleQuickLogin = async (demoEmail, demoPassword) => {
     setEmail(demoEmail);
     setPassword(demoPassword);
+    await executeLogin(demoEmail, demoPassword);
   };
 
   return (
