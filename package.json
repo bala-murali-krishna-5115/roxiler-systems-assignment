@@ -1,0 +1,13 @@
+{
+  "name": "store-rating-platform",
+  "version": "1.0.0",
+  "description": "Full-Stack Store Rating Platform with Single Authentication and Role-Based Access Control",
+  "scripts": {
+    "backend": "npm run start --prefix backend",
+    "backend:dev": "npm run dev --prefix backend",
+    "frontend": "npm run dev --prefix frontend",
+    "seed": "npm run prisma:seed --prefix backend",
+    "db:push": "npm run prisma:push --prefix backend",
+    "build:frontend": "npm run build --prefix frontend"
+  }
+}
