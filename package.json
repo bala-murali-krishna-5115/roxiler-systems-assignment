@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "description": "Full-Stack Store Rating Platform with Single Authentication and Role-Based Access Control",
   "scripts": {
+    "start": "node backend/src/server.js",
+    "build": "npm install --prefix backend && npm install --prefix frontend && npm run build --prefix frontend && npx prisma db push --schema=backend/prisma/schema.prisma && node backend/prisma/seed.js",
     "backend": "npm run start --prefix backend",
     "backend:dev": "npm run dev --prefix backend",
     "frontend": "npm run dev --prefix frontend",
